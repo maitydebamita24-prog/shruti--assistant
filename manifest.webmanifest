@@ -1,0 +1,16 @@
+{
+  "name": "SHRUTI — Elderly Care Voice Assistant",
+  "short_name": "SHRUTI",
+  "description": "Multilingual elderly-friendly voice assistant for SOS emergencies, medicines, weather, news, smart TV & home, and smartphone controls.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "./assets/icons/shruti-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

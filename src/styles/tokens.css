@@ -1,0 +1,78 @@
+/* Design tokens tuned for elderly readability, high contrast, and large touch targets */
+:root {
+  --bg-page: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaf0f6;
+  --bg-accent-soft: #e3f0fb;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-on-dark: #ffffff;
+
+  --brand-primary: #0f4c81;
+  --brand-primary-hover: #0b3a63;
+  --brand-secondary: #0f766e;
+
+  --sos-red: #b91c1c;
+  --sos-red-hover: #991b1b;
+  --sos-soft: #fef2f2;
+
+  --success: #15803d;
+  --success-soft: #ecfdf5;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+
+  --border-color: #cbd5e1;
+  --border-strong: #64748b;
+  --focus-ring: #f59e0b;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans", sans-serif;
+  --font-size-base: 19px;
+  --font-size-lg: 22px;
+  --font-size-xl: 28px;
+  --font-size-2xl: 34px;
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --touch-min: 56px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Extra-large text mode */
+html[data-text-size="xl"] {
+  --font-size-base: 22px;
+  --font-size-lg: 26px;
+  --font-size-xl: 32px;
+  --font-size-2xl: 40px;
+}
+
+/* High-contrast accessibility mode */
+html[data-contrast="high"] {
+  --bg-page: #0b0f17;
+  --bg-surface: #141b29;
+  --bg-subtle: #1e293b;
+  --bg-accent-soft: #172554;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --brand-primary: #38bdf8;
+  --brand-primary-hover: #7dd3fc;
+  --brand-secondary: #2dd4bf;
+  --sos-red: #ef4444;
+  --sos-red-hover: #dc2626;
+  --sos-soft: #450a0a;
+  --success: #4ade80;
+  --success-soft: #052e16;
+  --warning: #fbbf24;
+  --warning-soft: #451a03;
+  --border-color: #64748b;
+  --border-strong: #cbd5e1;
+  --focus-ring: #fde047;
+}
+
+html[data-contrast="high"] .btn-primary,
+html[data-contrast="high"] .nav-tab.is-active {
+  color: #0b0f17;
+}

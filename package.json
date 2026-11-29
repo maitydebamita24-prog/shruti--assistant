@@ -1,0 +1,23 @@
+{
+  "name": "shruti-assistant",
+  "version": "1.0.0",
+  "description": "SHRUTI — Elderly-friendly multilingual voice assistant for daily care, SOS emergencies, smart home & TV control, smartphone actions, weather, and news.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "accessibility",
+    "elderly-care",
+    "voice-assistant",
+    "multilingual",
+    "sos",
+    "smart-home",
+    "hackathon"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

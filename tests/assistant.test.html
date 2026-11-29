@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SHRUTI Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 32px auto; padding: 0 16px; }
+    .pass { color: #15803d; font-weight: 700; }
+    .fail { color: #b91c1c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>SHRUTI Automated Browser Tests</h1>
+  <ul id="results"></ul>
+  <p id="summary"></p>
+
+  <script src="../src/js/config.js"></script>
+  <script src="../src/js/i18n.js"></script>
+  <script src="../src/js/storage.js"></script>
+  <script src="../src/js/assistant.js"></script>
+  <script src="../src/js/medicines.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById("results");
+      var passed = 0;
+      var failed = 0;
+
+      function assert(name, condition) {
+        var li = document.createElement("li");
+        if (condition) {
+          passed++;
+          li.className = "pass";
+          li.textContent = "PASS: " + name;
+        } else {
+          failed++;
+          li.className = "fail";
+          li.textContent = "FAIL: " + name;
+        }
+        list.appendChild(li);
+      }
+
+      assert("Config exposes 6 languages", window.Shruti.CONFIG.languages.length === 6);
+      assert("Config exposes 3 default emergency contacts", window.Shruti.CONFIG.defaultContacts.length === 3);
+      assert("I18n returns Hindi SOS label", window.Shruti.I18n.t("hi-IN", "sosButton").indexOf("SOS") !== -1);
+      assert("Assistant detects English weather intent", window.Shruti.Assistant.detectIntent("What is the weather today?").type === "weather");
+      assert("Assistant detects Hindi TV ON intent", window.Shruti.Assistant.detectIntent("स्मार्ट टीवी चालू करो").type === "tv_on");
+      assert("Assistant detects SOS intent", window.Shruti.Assistant.detectIntent("Help me SOS emergency").type === "sos");
+      assert("Medicines counts pending doses", window.Shruti.Medicines.getPendingCount(window.Shruti.CONFIG.defaultMedicines) === 3);
+      assert("Storage loads default state safely", window.Shruti.Storage.load().contacts.length === 3);
+
+      document.getElementById("summary").textContent = "Total: " + (passed + failed) + " | Passed: " + passed + " | Failed: " + failed;
+      document.body.setAttribute("data-tests-passed", String(failed === 0));
+    })();
+  </script>
+</body>
+</html>

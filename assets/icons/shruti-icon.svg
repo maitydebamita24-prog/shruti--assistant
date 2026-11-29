@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SHRUTI Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#1967a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4"/>
+  <rect x="52" y="30" width="24" height="42" rx="12" fill="#ffffff"/>
+  <path d="M38 62c0 14.4 11.6 26 26 26s26-11.6 26-26" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <line x1="64" y1="88" x2="64" y2="102" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <line x1="48" y1="102" x2="80" y2="102" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+</svg>

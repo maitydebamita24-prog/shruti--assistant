@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="SHRUTI — Elderly-friendly multilingual voice assistant for SOS emergencies, medicines, weather, news, smart TV & home, and smartphone controls." />
+  <title>SHRUTI — Multilingual Elderly Care Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/shruti-icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/base.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <img class="brand-logo" src="./assets/icons/shruti-icon.svg" alt="SHRUTI Logo" />
+        <div>
+          <h1 class="brand-title">SHRUTI</h1>
+          <p class="brand-subtitle" data-i18n="subtitle">Your Multilingual Elderly Care Voice Companion</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="clock-pill" id="live-clock" aria-live="polite">🕒 --:--</div>
+        <button type="button" class="btn btn-sos" id="header-sos-btn" data-i18n="sosButton">🚨 SOS EMERGENCY</button>
+      </div>
+    </header>
+
+    <!-- Language & Accessibility Controls -->
+    <section class="language-bar" aria-label="Language and Accessibility Settings">
+      <div class="row-wrap">
+        <strong data-i18n="languageLabel">Choose Language:</strong>
+        <div class="language-chips" id="language-chips"></div>
+      </div>
+      <div class="row-wrap">
+        <button type="button" class="btn" id="toggle-text-size">🔠 <span data-i18n="textSize">Extra Large Text</span></button>
+        <button type="button" class="btn" id="toggle-contrast">🌓 <span data-i18n="highContrast">High Contrast</span></button>
+        <button type="button" class="btn" id="toggle-slow-voice">🐢 <span data-i18n="slowVoice">Slow Voice</span></button>
+        <button type="button" class="btn" id="toggle-mute">🔇 <span data-i18n="muteVoice">Mute Voice</span></button>
+      </div>
+    </section>
+
+    <!-- Reminder / Alert Banner -->
+    <div class="banner-alert" id="reminder-banner" hidden role="status" aria-live="polite">
+      <span id="reminder-banner-text"></span>
+      <button type="button" class="btn" id="dismiss-banner-btn">Dismiss</button>
+    </div>
+
+    <!-- Primary Navigation -->
+    <nav class="main-nav" aria-label="SHRUTI Features" role="tablist">
+      <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="assistant">🎙️ <span data-i18n="navAssistant">Voice Assistant</span></button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="sos">🚨 <span data-i18n="navSos">SOS &amp; Contacts</span></button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="care">💊 <span data-i18n="navCare">Medicines &amp; Care</span></button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="weather">🌦️ <span data-i18n="navWeather">Weather &amp; News</span></button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="smart">📺 <span data-i18n="navSmart">Smart TV &amp; Home</span></button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="phone">📱 <span data-i18n="navPhone">Phone Controls</span></button>
+    </nav>
+
+    <main id="main-content">
+      <!-- 1. Multilingual Voice Assistant -->
+      <section class="section-panel is-active" id="panel-assistant" role="tabpanel">
+        <div class="voice-hero">
+          <div class="voice-status-badge" id="voice-status-badge">Ready to help</div>
+          <div>
+            <button type="button" class="mic-button" id="mic-button" aria-label="Tap to speak to SHRUTI">
+              <span class="mic-icon" aria-hidden="true">🎙️</span>
+              <span id="mic-btn-label">Tap to Speak</span>
+            </button>
+          </div>
+
+          <div class="transcript-box">
+            <p style="margin-bottom:8px;"><strong data-i18n="youSaid">You said:</strong> <span id="transcript-text">—</span></p>
+            <p style="margin-bottom:0;"><strong data-i18n="shrutiReply">SHRUTI says:</strong> <span id="assistant-reply">Namaste! I am SHRUTI.</span></p>
+          </div>
+
+          <form class="command-form" id="command-form">
+            <label class="sr-only" for="command-input">Type a command</label>
+            <input class="input-field" id="command-input" type="text" autocomplete="off" placeholder="Or type a command..." />
+            <button type="submit" class="btn btn-primary btn-lg" data-i18n="sendCommand">Ask SHRUTI</button>
+          </form>
+
+          <div class="prompt-chips" id="quick-prompts"></div>
+        </div>
+      </section>
+
+      <!-- 2. SOS & 3 Emergency Contacts -->
+      <section class="section-panel" id="panel-sos" role="tabpanel">
+        <div class="stack-md">
+          <div class="card" style="border-color: var(--sos-red);">
+            <h2 class="card-title">🚨 <span data-i18n="sosHeading">Emergency SOS Assistance</span></h2>
+            <p data-i18n="sosDesc">Press the red SOS button to trigger an alert, fetch your GPS location, and call or message your 3 emergency contacts.</p>
+            <p id="sos-location-status" style="font-weight:700;"></p>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-danger btn-lg" id="trigger-sos-btn">🚨 <span data-i18n="triggerSos">TRIGGER SOS ALERT NOW</span></button>
+              <button type="button" class="btn btn-primary btn-lg" id="share-location-btn">📍 <span data-i18n="shareLocation">Share My GPS Location</span></button>
+              <a class="btn btn-lg" id="sos-map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>🗺️ Open Map Link</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">📞 <span data-i18n="contactsHeading">3 Emergency Contacts</span></h2>
+            <div class="grid-3" id="emergency-contacts-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Medicine Reminders & Daily Care -->
+      <section class="section-panel" id="panel-care" role="tabpanel">
+        <div class="stack-md">
+          <div class="card">
+            <div class="row-wrap" style="justify-content:space-between;">
+              <h2 class="card-title">💊 <span data-i18n="medsHeading">Medicine Reminders &amp; Daily Care</span></h2>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-primary" id="test-reminder-btn">🔔 Test Reminder Alert</button>
+                <button type="button" class="btn" id="reset-meds-btn">🔄 Reset Today</button>
+              </div>
+            </div>
+
+            <form class="grid-4" id="add-medicine-form" style="margin: 14px 0 18px;">
+              <input class="input-field" id="med-name" type="text" placeholder="Medicine name (e.g., Aspirin)" required />
+              <input class="input-field" id="med-dosage" type="text" placeholder="Dosage (e.g., 1 Tablet)" />
+              <input class="input-field" id="med-time" type="time" value="09:00" required />
+              <select class="input-field" id="med-slot" aria-label="Time slot">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+                <option value="Night">Night</option>
+              </select>
+              <button type="submit" class="btn btn-secondary btn-block">➕ Add Medicine</button>
+            </form>
+
+            <div class="stack-sm" id="medicine-list"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">💧 Daily Water Tracker</h3>
+              <p id="water-count-label" style="font-size:1.3rem;font-weight:800;">3 / 8 Glasses Today</p>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-primary btn-lg" id="water-plus-btn">➕ Drank 1 Glass</button>
+                <button type="button" class="btn btn-lg" id="water-minus-btn">➖ Undo</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">✅ Daily Care Checklist</h3>
+              <div class="stack-sm" id="daily-checklist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Weather & News -->
+      <section class="section-panel" id="panel-weather" role="tabpanel">
+        <div class="stack-md">
+          <div class="card">
+            <div class="row-wrap" style="justify-content:space-between;">
+              <h2 class="card-title">🌦️ <span data-i18n="weatherHeading">Weather &amp; Spoken News Briefing</span></h2>
+              <div class="row-wrap">
+                <select class="input-field" id="city-select" style="width:auto;" aria-label="Select City"></select>
+                <button type="button" class="btn btn-primary" id="refresh-weather-btn">🔄 Refresh</button>
+                <button type="button" class="btn btn-secondary" id="speak-weather-btn">🔊 Read Weather Aloud</button>
+              </div>
+            </div>
+            <div id="weather-card-body" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="row-wrap" style="justify-content:space-between;margin-bottom:14px;">
+              <h3 class="card-title" style="margin:0;">📰 Daily Accessible News</h3>
+              <button type="button" class="btn btn-secondary btn-lg" id="speak-news-btn">🔊 Read News Aloud</button>
+            </div>
+            <div class="grid-2" id="news-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Smart TV & Smart-Device Controls -->
+      <section class="section-panel" id="panel-smart" role="tabpanel">
+        <div class="stack-md">
+          <div class="card">
+            <h2 class="card-title">📺 <span data-i18n="smartHeading">Smart TV &amp; Home Devices</span></h2>
+            <div class="tv-remote" id="tv-remote-container"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🏠 Connected Home Devices</h3>
+            <div class="grid-3" id="smart-devices-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Smartphone Application Controls -->
+      <section class="section-panel" id="panel-phone" role="tabpanel">
+        <div class="stack-md">
+          <div class="card">
+            <h2 class="card-title">📱 <span data-i18n="phoneHeading">Smartphone Application Controls</span></h2>
+            <p id="phone-feedback" style="font-weight:700;">Tap any large button to open an app or adjust phone controls.</p>
+            <div class="grid-3" id="phone-apps-grid"></div>
+          </div>
+
+          <div class="card" id="camera-preview-box" hidden>
+            <div class="row-wrap" style="justify-content:space-between;margin-bottom:12px;">
+              <h3 class="card-title" style="margin:0;">📷 Live Camera Preview</h3>
+              <button type="button" class="btn btn-danger" id="stop-camera-btn">Close Camera</button>
+            </div>
+            <video id="camera-preview-video" autoplay playsinline style="width:100%;max-height:360px;border-radius:14px;background:#000;"></video>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">⚙️ Quick Phone Settings</h3>
+            <div id="phone-quick-controls"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SOS Countdown Modal -->
+  <div class="modal-backdrop" id="sos-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+    <div class="modal-card stack-md">
+      <h2 id="sos-modal-title" style="color:var(--sos-red);font-size:1.8rem;margin:0;">🚨 EMERGENCY SOS</h2>
+      <p id="sos-countdown-text" style="font-size:1.2rem;font-weight:700;"></p>
+      <div class="row-wrap">
+        <button type="button" class="btn btn-danger btn-lg" id="sos-cancel-btn">Cancel SOS</button>
+        <button type="button" class="btn btn-lg" id="sos-dismiss-btn">Keep Open &amp; Close Popup</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./src/js/config.js"></script>
+  <script defer src="./src/js/i18n.js"></script>
+  <script defer src="./src/js/storage.js"></script>
+  <script defer src="./src/js/speech.js"></script>
+  <script defer src="./src/js/assistant.js"></script>
+  <script defer src="./src/js/sos.js"></script>
+  <script defer src="./src/js/medicines.js"></script>
+  <script defer src="./src/js/weather-news.js"></script>
+  <script defer src="./src/js/smart-home.js"></script>
+  <script defer src="./src/js/phone-apps.js"></script>
+  <script defer src="./src/js/app.js"></script>
+</body>
+</html>
